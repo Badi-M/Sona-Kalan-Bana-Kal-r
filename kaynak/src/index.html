@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<!-- three.js (MIT), Shrikhand ve Barlow yazı tipleri (SIL OFL). Kaynak kod: kaynak/ -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Son Kalan – oyun eleme çarkı</title>
+<meta name="description" content="Oyunları yaz, çarkı çevir. Her turda biri elenir, son kalan oynanır.">
+<meta name="theme-color" content="#1a1d47">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f5b82e'/%3E%3Cpath d='M16 16V4a12 12 0 0 1 10.4 6z' fill='%23e0352b'/%3E%3Cpath d='M16 16 26.4 10a12 12 0 0 1 0 12z' fill='%231f7f8c'/%3E%3Cpath d='M16 16 26.4 22A12 12 0 0 1 16 28z' fill='%235a4bb8'/%3E%3Cpath d='M16 16v12A12 12 0 0 1 5.6 22z' fill='%232f8f57'/%3E%3Cpath d='M16 16 5.6 22a12 12 0 0 1 0-12z' fill='%23cf4f86'/%3E%3Cpath d='M16 16 5.6 10A12 12 0 0 1 16 4z' fill='%232f68c8'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="tuval" aria-label="3D çark sahnesi"></canvas>
+<div id="parlama" aria-hidden="true"></div>
+<div id="yazilar" aria-live="polite"></div>
+
+<main id="panel" class="panel">
+  <div class="tente" aria-hidden="true"></div>
+  <div class="ic">
+    <section id="s-menu">
+      <h1>Son Kalan</h1>
+      <p class="alt">Her çevirişte bir oyun elenir. Son kalan oynanır.</p>
+      <h2>Kimler var?</h2>
+      <div id="kisiler" class="biletler"></div>
+      <form id="kisi-ekle" class="satir"><input id="kisi-ad" maxlength="14" autocomplete="off" placeholder="Başka biri" aria-label="Eklenecek kişinin adı"><button class="ince">Ekle</button></form>
+      <div class="ayar-satir"><span id="hak-et">Kişi başı oyun hakkı</span><div class="sayac" role="group" aria-labelledby="hak-et"><button type="button" id="hak-az" aria-label="Azalt">−</button><output id="hak">1</output><button type="button" id="hak-cok" aria-label="Artır">+</button></div></div>
+      <button id="yazmaya" class="ana">Oyunları yaz</button>
+      <p id="menu-uyari" class="uyari" role="status"></p>
+      <details id="ayarlar"><summary>Ayarlar</summary>
+        <label class="ayar-satir">İlk çarkı çeviren <select id="ilk"></select></label>
+        <label class="ayar-satir">Yazılanlar gizli kalsın <input type="checkbox" id="gizli"></label>
+        <label class="ayar-satir">Sunucu adı sesli okusun <input type="checkbox" id="sunucu"></label>
+        <label class="ayar-satir">Flaş ve sarsıntıyı azalt <input type="checkbox" id="sakin"></label>
+        <label class="ayar-satir">Grafik <select id="kalite"><option value="2">Yüksek</option><option value="1">Orta</option><option value="0">Düşük</option></select></label>
+      </details>
+      <details id="modeller"><summary>3D modeller</summary>
+        <p class="kucuk">Dokuz kişinin karakteri hazır. Birininkini değiştirmek ya da yeni kişiye model vermek için .glb dosyası seç. Buradan eklenen model yalnızca bu tarayıcıda durur. Herkes görsün istersen dosyayı <b>modeller</b> klasörüne koy.</p>
+        <div id="model-liste"></div>
+      </details>
+      <button id="galeriye" class="duz">Animasyonları tek tek izle</button>
+    </section>
+
+    <section id="s-yaz" hidden>
+      <h2 class="buyuk" id="yaz-baslik"></h2>
+      <p class="alt" id="yaz-alt"></p>
+      <form id="yaz-form" autocomplete="off"><div id="kutular"></div><button class="ana" id="yaz-kaydet">Kaydet</button></form>
+      <p id="yaz-uyari" class="uyari" role="status"></p>
+      <div id="yazanlar" class="liste"></div>
+      <button id="basla" class="ana" hidden>Çarkı kur</button>
+      <button class="duz" data-git="menu">Kişilere dön</button>
+    </section>
+
+    <section id="s-galeri" hidden>
+      <h2 class="buyuk">Animasyonlar</h2>
+      <input id="ara" type="search" placeholder="Oyun ara" aria-label="Oyun ara">
+      <div id="galeri" class="galeri"></div>
+      <button class="duz" data-git="menu">Menüye dön</button>
+    </section>
+
+    <section id="s-son" hidden>
+      <p class="alt">Bu akşam oynanan oyun</p>
+      <h1 id="kazanan"></h1>
+      <p id="kazanan-alt" class="alt"></p>
+      <h2>Eleniş sırası</h2>
+      <ol id="sira" class="sira"></ol>
+      <button class="ana" id="tekrar">Aynı oyunlarla tekrar çevir</button>
+      <button class="duz" id="yeni">Yeni oyunlar yaz</button>
+      <button class="duz" data-git="menu">Kişileri değiştir</button>
+    </section>
+  </div>
+</main>
+
+<aside id="skor" hidden><button id="skor-ac" aria-expanded="false"></button><div id="skor-ic"></div></aside>
+<div id="kontrol" hidden><p id="sirada"></p><button id="cevir" class="ana dev">Çarkı çevir</button></div>
+<div id="bant" hidden role="status"><strong id="bant-oyun"></strong><span id="bant-alt"></span></div>
+<div id="kose"><button id="gec" hidden>Animasyonu geç</button><button id="ses-ac" aria-expanded="false" aria-controls="ses-panel">Ses</button><button id="cik" hidden>Menü</button></div>
+<div id="ses-panel" hidden role="group" aria-label="Ses ayarları">
+  <label><span>Müzik</span><output id="v-muzik"></output><input type="range" id="ses-muzik" min="0" max="1" step="0.05"></label>
+  <label><span>Efektler</span><output id="v-ses"></output><input type="range" id="ses-efekt" min="0" max="1" step="0.05"></label>
+  <p id="calan" class="kucuk"></p>
+  <button id="sustur" class="ince"></button>
+</div>
+<datalist id="oyunlar"></datalist>
+<script src="muzik/liste.js"></script>
+<script>/*JS*/</script>
+</body>
+</html>

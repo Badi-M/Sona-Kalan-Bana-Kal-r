@@ -1,0 +1,1 @@
+{ "name": "son-kalan", "private": true, "type": "module", "scripts": { "build": "node build.mjs" }, "devDependencies": { "three": "0.188.0", "esbuild": "0.28.2", "@fontsource/shrikhand": "*", "@fontsource/barlow-semi-condensed": "*" } }
