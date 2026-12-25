@@ -38,4 +38,8 @@ Modelin yüzü +Z yönüne bakmalı. Boyut ve konum otomatik ayarlanır. İskele
 
 `kaynak/src` içindekileri düzenle, sonra `kaynak` klasöründe `npm install` ve `npm run build` çalıştır. `index.html` yeniden oluşur. Elenme sahneleri `sahneler1.js`, `sahneler2.js`, `sahneler3.js` dosyalarındadır.
 
+## Telif
+
+© 2026 [yagizdas](https://github.com/yagizdas) ve [Badi-M](https://github.com/Badi-M). Bütün hakları saklıdır. Üçüncü taraf parçalar kendi lisanslarında kalır.
+
 three.js (MIT), Shrikhand ve Barlow (SIL OFL) kullanıldı. Sesler ve modeller kodla üretilir. Oyun adları sahiplerinin markasıdır.
