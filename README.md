@@ -24,7 +24,7 @@ Yeni şarkı için mp3'ü `muzik` klasörüne at ve `muzik/liste.js` dosyasına 
 
 ## Karakterler
 
-Kaan, Mehmet, Cihan, Bora, Berkay, Barış, Emre, Ozan ve Kemal'in 3D karakterleri oyunun içinde hazır gelir (`kaynak/src/kisiler.js`). Aşağıdaki adımlar sadece birini kendi modelinle değiştirmek ya da yeni bir kişiye model vermek için.
+Kaan, Mehmet, Cihan, Bora, Berkay, Barış, Emre, Ozan, Kemal ve Orhun'un 3D karakterleri oyunun içinde hazır gelir (`kaynak/src/kisiler.js`). Aşağıdaki adımlar sadece birini kendi modelinle değiştirmek ya da yeni bir kişiye model vermek için.
 
 ## 3D model ekleme
 

@@ -6,7 +6,7 @@ import { SAHNE, sahneBul, esle, sade } from './sahneler.js';
 import { ses, baslat, sesAyarla, muzikAyarla, susturAyarla, ayar as sesA, sunucu } from './ses.js';
 import * as Muz from './muzik.js';
 const $ = s => document.querySelector(s), { saat, zaman, V, E } = M;
-const VARSAYILAN = ['Kaan', 'Mehmet', 'Cihan', 'Bora', 'Berkay', 'Barış', 'Emre', 'Ozan', 'Kemal'];
+const VARSAYILAN = ['Kaan', 'Mehmet', 'Cihan', 'Bora', 'Berkay', 'Barış', 'Emre', 'Ozan', 'Kemal', 'Orhun'];
 const kucuk = s => s.toLocaleLowerCase('tr');
 
 // ---- kayıtlı ayarlar ----
